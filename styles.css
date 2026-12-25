@@ -58,7 +58,7 @@ progress::-moz-progress-bar { background: var(--accent); border-radius: 20px; }
 .step[data-state="current"] .step-state { color: var(--accent-ink); font-weight: 700; }
 .content { display: grid; grid-template-columns: minmax(0, 2.48fr) minmax(258px, 1fr); gap: 17px; align-items: start; }
 .content h2 { font-size: 20px; line-height: 1.25; letter-spacing: -.025em; }
-.products { min-width: 0; overflow: hidden; }
+.products { grid-column: 1; grid-row: 1; min-width: 0; overflow: hidden; }
 .products-header { padding: 16px 17px 0; }
 .filters { display: flex; flex-wrap: wrap; gap: 5px 17px; margin-top: 6px; }
 .filters button { display: flex; align-items: center; gap: 5px; padding: 8px 2px; min-height: 44px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--muted); cursor: pointer; font-size: 13px; font-weight: 650; }
@@ -91,7 +91,7 @@ tr[data-state="pending"] .supplier-name { color: var(--accent-ink); font-weight:
 tr[data-state="pending"] .unit-price, tr[data-state="pending"] .line-total { color: var(--muted); }
 .empty { padding: 24px 17px; border-top: 1px solid var(--soft-line); color: var(--muted); font-size: 14px; }
 .mobile-label { display: none; }
-.sidebar { display: grid; gap: 15px; min-width: 0; }
+.sidebar { display: grid; grid-column: 2; grid-row: 1; gap: 15px; min-width: 0; }
 .summary, .payer { padding: 17px; }
 .amount { margin-top: 3px; color: var(--ink); font-size: clamp(25px, 2.7vw, 39px); font-weight: 780; line-height: 1.15; letter-spacing: -.035em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .total-note { margin-top: 9px; color: var(--muted); font-size: 13px; }
@@ -114,7 +114,8 @@ tr[data-state="pending"] .unit-price, tr[data-state="pending"] .line-total { col
 
 @media (max-width: 1150px) {
   .content { grid-template-columns: minmax(0, 1fr); }
-  .sidebar { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-row: 1; align-items: start; }
+  .sidebar { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-column: 1; align-items: start; }
+  .products { grid-row: 2; }
 }
 
 @media (max-width: 670px) {

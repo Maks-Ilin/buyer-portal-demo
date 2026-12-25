@@ -52,36 +52,6 @@
       <ol class="timeline card" id="timeline" aria-label="Этапы обработки заявки"></ol>
 
       <div class="content">
-        <section class="products card" aria-labelledby="products-title">
-          <div class="products-header">
-            <h2 id="products-title">Товары в заявке</h2>
-            <div class="filters" role="group" aria-label="Показать позиции">
-              <button type="button" data-filter="all" aria-pressed="true">Все <span></span></button>
-              <button type="button" data-filter="matched" aria-pressed="false">Подобраны <span></span></button>
-              <button type="button" data-filter="pending" aria-pressed="false">В подборе <span></span></button>
-            </div>
-            <p id="filter-result" class="sr-only" role="status"></p>
-          </div>
-          <table id="items-table" aria-labelledby="products-title" role="table">
-            <colgroup>
-              <col class="requested-column"><col class="supplier-column"><col class="quantity-column">
-              <col class="price-column"><col class="total-column"><col class="shipping-column">
-            </colgroup>
-            <thead role="rowgroup">
-              <tr role="row">
-                <th scope="col" role="columnheader">Позиция в заявке</th>
-                <th scope="col" role="columnheader">Предложение поставщика</th>
-                <th scope="col" role="columnheader" class="numeric">Кол-во</th>
-                <th scope="col" role="columnheader" class="numeric">Цена</th>
-                <th scope="col" role="columnheader" class="numeric">Сумма</th>
-                <th scope="col" role="columnheader">Отгрузка</th>
-              </tr>
-            </thead>
-            <tbody id="items" role="rowgroup"></tbody>
-          </table>
-          <p id="empty-items" class="empty" hidden></p>
-        </section>
-
         <aside class="sidebar" aria-label="Сумма, счёт и реквизиты">
           <section class="card summary" aria-labelledby="total-title">
             <h2 id="total-title">Итого по подобранным</h2>
@@ -117,6 +87,36 @@
             </dl>
           </section>
         </aside>
+
+        <section class="products card" aria-labelledby="products-title">
+          <div class="products-header">
+            <h2 id="products-title">Товары в заявке</h2>
+            <div class="filters" role="group" aria-label="Показать позиции">
+              <button type="button" data-filter="all" aria-pressed="true">Все <span></span></button>
+              <button type="button" data-filter="matched" aria-pressed="false">Подобраны <span></span></button>
+              <button type="button" data-filter="pending" aria-pressed="false">В подборе <span></span></button>
+            </div>
+            <p id="filter-result" class="sr-only" role="status"></p>
+          </div>
+          <table id="items-table" aria-labelledby="products-title" role="table">
+            <colgroup>
+              <col class="requested-column"><col class="supplier-column"><col class="quantity-column">
+              <col class="price-column"><col class="total-column"><col class="shipping-column">
+            </colgroup>
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">Позиция в заявке</th>
+                <th scope="col" role="columnheader">Предложение поставщика</th>
+                <th scope="col" role="columnheader" class="numeric">Кол-во</th>
+                <th scope="col" role="columnheader" class="numeric">Цена</th>
+                <th scope="col" role="columnheader" class="numeric">Сумма</th>
+                <th scope="col" role="columnheader">Отгрузка</th>
+              </tr>
+            </thead>
+            <tbody id="items" role="rowgroup"></tbody>
+          </table>
+          <p id="empty-items" class="empty" hidden></p>
+        </section>
       </div>
     </div>
   </main>
