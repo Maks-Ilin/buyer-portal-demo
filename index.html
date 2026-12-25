@@ -18,15 +18,19 @@
   </header>
 
   <main class="shell">
-    <div id="loading" class="card loading" role="status">
-      <p id="loading-message">Загружаем заявку…</p>
+    <div id="loading" class="card loading">
       <noscript>Для открытия кабинета включите JavaScript.</noscript>
+      <p id="loading-message" role="status"></p>
+      <button id="retry" type="button" class="retry" hidden>Повторить загрузку</button>
     </div>
     <div id="workspace" hidden>
       <div class="page-heading">
         <div>
-          <h1 id="order-title"></h1>
-          <p id="buyer-name"></p>
+          <h1 id="order-title" tabindex="-1"></h1>
+          <div class="buyer">
+            <p id="buyer-name"></p>
+            <a href="#payer-title">Реквизиты</a>
+          </div>
         </div>
         <div class="scenario-control">
           <label for="stage">Демо-сценарий</label>
@@ -52,41 +56,28 @@
       <ol class="timeline card" id="timeline" aria-label="Этапы обработки заявки"></ol>
 
       <div class="content">
-        <aside class="sidebar" aria-label="Сумма, счёт и реквизиты">
-          <section class="card summary" aria-labelledby="total-title">
-            <h2 id="total-title">Итого по подобранным</h2>
-            <p class="amount" id="total"></p>
-            <p class="total-note" id="total-note"></p>
+        <section class="card summary" aria-labelledby="total-title">
+          <h2 id="total-title">Итого по подобранным</h2>
+          <p class="amount" id="total"></p>
+          <p class="total-note" id="total-note"></p>
 
-            <div class="invoice">
-              <a id="invoice-link" class="invoice-link">
-                <span class="file-icon" aria-hidden="true">PDF</span>
-                <span>
-                  <strong id="invoice-label"></strong>
-                  <span id="invoice-number" class="invoice-number"></span>
-                </span>
-                <span class="download-icon" aria-hidden="true">↓</span>
-              </a>
-              <p id="invoice-note"></p>
-            </div>
+          <div class="invoice">
+            <a id="invoice-link" class="invoice-link" aria-describedby="invoice-note">
+              <span class="file-icon" aria-hidden="true">PDF</span>
+              <span>
+                <strong id="invoice-label"></strong>
+                <span id="invoice-number" class="invoice-number"></span>
+              </span>
+              <span class="download-icon" aria-hidden="true">↓</span>
+            </a>
+            <p id="invoice-note"></p>
+          </div>
 
-            <div class="payment">
-              <span>Оплата</span>
-              <strong id="payment-status"></strong>
-            </div>
-          </section>
-
-          <section class="card payer" aria-labelledby="payer-title">
-            <h2 id="payer-title">Реквизиты плательщика</h2>
-            <p class="payer-name" id="payer-name"></p>
-            <dl>
-              <div><dt>ИНН</dt><dd id="inn"></dd></div>
-              <div><dt>КПП</dt><dd id="kpp"></dd></div>
-              <div><dt>Адрес</dt><dd id="address"></dd></div>
-              <div><dt>Эл. почта</dt><dd id="email"></dd></div>
-            </dl>
-          </section>
-        </aside>
+          <div class="payment" aria-live="polite">
+            <span>Оплата</span>
+            <strong id="payment-status"></strong>
+          </div>
+        </section>
 
         <section class="products card" aria-labelledby="products-title">
           <div class="products-header">
@@ -116,6 +107,17 @@
             <tbody id="items" role="rowgroup"></tbody>
           </table>
           <p id="empty-items" class="empty" hidden></p>
+        </section>
+
+        <section class="card payer" aria-labelledby="payer-title">
+          <h2 id="payer-title" tabindex="-1">Реквизиты плательщика</h2>
+          <p class="payer-name" id="payer-name"></p>
+          <dl>
+            <div><dt>ИНН</dt><dd id="inn"></dd></div>
+            <div><dt>КПП</dt><dd id="kpp"></dd></div>
+            <div><dt>Адрес</dt><dd id="address"></dd></div>
+            <div><dt>Эл. почта</dt><dd id="email"></dd></div>
+          </dl>
         </section>
       </div>
     </div>

@@ -3,6 +3,7 @@ import { getItems, money, pluralPositions, scenarios, summarize } from './scenar
 const byId = (id) => document.getElementById(id);
 const setText = (id, value) => { byId(id).textContent = value; };
 const stageControl = byId('stage');
+const retry = byId('retry');
 const filters = [...document.querySelectorAll('[data-filter]')];
 let stage = 1;
 let filter = 'all';
@@ -23,21 +24,6 @@ function renderOrder() {
   invoiceLink.href = new URL(`./data/${encodeURIComponent(invoice.filename)}`, import.meta.url);
   invoiceLink.download = `Счёт-${invoice.number}.pdf`;
 
-  scenarios.forEach(({ name }, index) => {
-    stageControl.add(new Option(name, String(index)));
-  });
-  stageControl.value = String(stage);
-  stageControl.addEventListener('change', () => {
-    stage = Number(stageControl.value);
-    filter = 'all';
-    render();
-  });
-  filters.forEach((button) => {
-    button.addEventListener('click', () => {
-      filter = button.dataset.filter;
-      renderItems(getItems(order, stage));
-    });
-  });
   render();
   byId('loading').hidden = true;
   byId('workspace').hidden = false;
@@ -46,7 +32,7 @@ function renderOrder() {
 function render() {
   const items = getItems(order, stage);
   const { matched, pending, totalKopecks } = summarize(items);
-  const { headline, description, action, payment } = scenarios[stage];
+  const { headline, description, action, payment, invoiceNote } = scenarios[stage];
 
   setText('status-title', headline);
   setText('status-description', description);
@@ -63,7 +49,7 @@ function render() {
   setText('invoice-label', stage < 2 ? 'Скачать образец счёта' : 'Скачать счёт');
   setText('invoice-note', stage < 2
     ? 'Учебный образец будущего счёта.'
-    : 'Учебный счёт. Не предназначен для оплаты.');
+    : invoiceNote ?? 'Учебный счёт. Не предназначен для оплаты.');
 
   renderTimeline();
   renderItems(items);
@@ -121,12 +107,39 @@ function createRow(item) {
   return row;
 }
 
-try {
-  const response = await fetch(new URL('./data/order.json', import.meta.url));
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  order = await response.json();
-  renderOrder();
-} catch (error) {
-  console.error('Ошибка загрузки заявки', error);
-  setText('loading-message', 'Не удалось загрузить заявку. Обновите страницу, чтобы повторить попытку.');
+async function loadOrder({ returnFocus = false } = {}) {
+  retry.hidden = true;
+  setText('loading-message', 'Загружаем заявку…');
+  try {
+    const response = await fetch(new URL('./data/order.json', import.meta.url), {
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    order = await response.json();
+    renderOrder();
+    if (returnFocus) byId('order-title').focus();
+  } catch (error) {
+    console.error('Ошибка загрузки заявки', error);
+    setText('loading-message', 'Не удалось загрузить заявку.');
+    retry.hidden = false;
+    if (returnFocus) retry.focus();
+  }
 }
+
+scenarios.forEach(({ name }, index) => {
+  stageControl.add(new Option(name, String(index)));
+});
+stageControl.value = String(stage);
+stageControl.addEventListener('change', () => {
+  stage = Number(stageControl.value);
+  filter = 'all';
+  render();
+});
+filters.forEach((button) => {
+  button.addEventListener('click', () => {
+    filter = button.dataset.filter;
+    renderItems(getItems(order, stage));
+  });
+});
+retry.addEventListener('click', () => loadOrder({ returnFocus: true }));
+await loadOrder();
